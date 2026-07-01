@@ -17,6 +17,49 @@
 
 ## 安装方式
 
+### 1. 安装飞书 CLI
+
+本 Skill 依赖飞书/Lark CLI：`lark-cli`。团队成员需要先安装并完成本机配置。
+
+推荐安装命令：
+
+```bash
+npx skills add larksuite/cli -g -y
+```
+
+安装后检查版本：
+
+```bash
+lark-cli --version
+```
+
+如果第一次使用，需要初始化飞书应用配置：
+
+```bash
+lark-cli config init --new
+```
+
+初始化完成后，按需要授权飞书文档能力：
+
+```bash
+lark-cli auth login --domain docs
+```
+
+也可以按最小权限授权，例如只创建新版文档：
+
+```bash
+lark-cli auth login --scope "docx:document:create"
+```
+
+检查本机配置、登录态和连通性：
+
+```bash
+lark-cli doctor
+lark-cli whoami
+```
+
+### 2. 安装 Skill
+
 将整个目录复制到 Codex 的 skills 目录：
 
 ```bash
@@ -60,13 +103,14 @@ references/lark-blocks.md
 - `references/document-blueprints.md`：PRD、技术方案、权限系统专题文档的大纲模板。
 - `references/lark-blocks.md`：飞书 Docx 富文本块、画板、文本绘图和 OpenAPI 反查策略。
 
-## 飞书依赖
+## 前置条件
 
 这个 Skill 只提供生成文档的方法和规则，实际写入飞书还需要本地环境具备：
 
-- 已配置可用的 `lark-cli`。
-- 当前用户或应用机器人拥有目标文档或目标目录的访问权限。
-- 文档写入权限，例如 `docx:document` 或 `docx:document:write_only`。
+- 已安装并配置可用的 `lark-cli`。
+- 当前用户已完成 `lark-cli auth login`，或应用机器人具备对应飞书开放平台权限。
+- 当前用户或应用机器人拥有目标文档、知识库或目标目录的访问权限。
+- 文档创建/写入权限，例如 `docx:document:create`、`docx:document` 或 `docx:document:write_only`。
 - 如需创建或编辑画板，可能需要 `board:whiteboard:node:create`。
 - 如需写入某些飞书原生小组件块，可能需要通过 OpenAPI 反查结构并补充对应权限。
 
