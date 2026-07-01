@@ -1,0 +1,6 @@
+interface:
+  display_name: "飞书PRD技术文档生成器"
+  short_description: "生成飞书云文档PRD与技术方案"
+  default_prompt: "Use $lark-doc-prd-tech-writer to generate a Feishu cloud PRD or technical design document with rich Docx blocks."
+policy:
+  allow_implicit_invocation: true
